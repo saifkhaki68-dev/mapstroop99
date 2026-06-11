@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAPS Troop 99 Muslim Scouts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=13" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top">
+          <span class="brand-mark">M</span>
+          <span>MAPS Troop 99</span>
+        </a>
+        <div class="nav-links">
+          <a href="#announcements">Announcements</a>
+          <a href="#pictures">Pictures</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#patrols">Patrols</a>
+          <a href="#join">Join</a>
+        </div>
+      </nav>
+
+      <section id="top" class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Muslim Boy Scouts Troop 99 in Redmond</p>
+          <h1>Faith, service, leadership, and outdoor adventure.</h1>
+          <p class="hero-text">
+            A welcoming troop for scouts to build character, learn practical
+            skills, serve the community, and grow as confident Muslim leaders.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#join">Visit a Meeting</a>
+            <a class="button secondary" href="#leadership">Meet the Team</a>
+          </div>
+        </div>
+
+        <aside class="meeting-card" aria-label="Meeting information">
+          <span class="card-icon">★</span>
+          <h2>Weekly Meetings</h2>
+          <p class="meeting-day">Every Monday</p>
+          <p class="meeting-time">6:30 PM - 8:30 PM</p>
+          <p class="meeting-location">MAPS Redmond</p>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="section intro">
+        <div>
+          <p class="eyebrow">What We Do</p>
+          <h2>Scouting shaped by Islamic values.</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <h3>Leadership</h3>
+            <p>Scouts practice responsibility through troop and patrol roles.</p>
+          </article>
+          <article>
+            <h3>Service</h3>
+            <p>We serve MAPS, Redmond, and neighbors with ihsan and teamwork.</p>
+          </article>
+          <article>
+            <h3>Adventure</h3>
+            <p>Outdoor skills, camping, and challenges help every scout grow.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="announcements" class="section panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">News</p>
+            <h2>Announcements</h2>
+          </div>
+          <button class="button small primary admin-control" id="add-announcement">Add Announcement</button>
+        </div>
+        <div class="announcement-grid" id="announcement-list" aria-live="polite"></div>
+      </section>
+
+      <section id="pictures" class="section panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Gallery</p>
+            <h2>Pictures</h2>
+          </div>
+          <button class="button small primary admin-control" id="add-picture">Add Picture</button>
+        </div>
+        <div class="picture-grid" id="picture-list" aria-live="polite"></div>
+      </section>
+
+      <section id="leadership" class="section panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Troop Leadership</p>
+            <h2>Leadership roster</h2>
+          </div>
+          <button class="button small admin-control" id="reset-leadership">Reset roster</button>
+        </div>
+        <div class="cards-grid" id="leadership-list" aria-live="polite"></div>
+      </section>
+
+      <section id="patrols" class="section panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Patrols</p>
+            <h2>Patrol leaders and patrol names</h2>
+          </div>
+          <button class="button small primary admin-control" id="add-patrol">Add Patrol</button>
+        </div>
+        <div class="patrol-grid" id="patrol-list" aria-live="polite"></div>
+      </section>
+
+      <section id="join" class="section join">
+        <p class="eyebrow">Get Involved</p>
+        <h2>Come visit us at MAPS Redmond.</h2>
+        <p>
+          Meetings are held every Monday from 6:30 PM to 8:30 PM. Families are
+          welcome to visit, meet the leaders, and learn how scouting works.
+        </p>
+        <a class="button primary" href="mailto:info@mapsredmond.org?subject=MAPS Troop 99 Muslim Scouts">Contact MAPS</a>
+      </section>
+    </main>
+
+    <dialog id="pin-dialog">
+      <form method="dialog" id="pin-form">
+        <h2>Enter Admin PIN</h2>
+        <p class="dialog-help">Editing is protected. Enter the PIN to continue.</p>
+        <label>
+          <span>PIN</span>
+          <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" required />
+        </label>
+        <p class="pin-error" id="pin-error" hidden>Wrong PIN. Try again.</p>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel" type="button" id="cancel-pin">Cancel</button>
+          <button class="button primary" value="default" type="submit">Continue</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="announcement-dialog">
+      <form method="dialog" id="announcement-form">
+        <h2>Add Announcement</h2>
+        <label>
+          <span>Title</span>
+          <input id="announcement-title" type="text" required />
+        </label>
+        <label>
+          <span>Date or Label</span>
+          <input id="announcement-date" type="text" placeholder="Example: This Monday" required />
+        </label>
+        <label>
+          <span>Details</span>
+          <textarea id="announcement-body" rows="4" required></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel" type="button" id="cancel-announcement">Cancel</button>
+          <button class="button primary" value="default" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="picture-dialog">
+      <form method="dialog" id="picture-form">
+        <h2>Add Picture</h2>
+        <label>
+          <span>Folder</span>
+          <select id="picture-folder" required>
+            <option value="outings">Outings</option>
+            <option value="meetings">Meetings</option>
+            <option value="adult-moments">Adult Moments</option>
+            <option value="volunteer-work">Volunteer Work</option>
+          </select>
+        </label>
+        <label>
+          <span>Title</span>
+          <input id="picture-title" type="text" required />
+        </label>
+        <label>
+          <span>Image URL</span>
+          <input id="picture-url" type="url" placeholder="https://example.com/photo.jpg" required />
+        </label>
+        <label>
+          <span>Caption</span>
+          <textarea id="picture-caption" rows="3" required></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel" type="button" id="cancel-picture">Cancel</button>
+          <button class="button primary" value="default" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="picture-folder-dialog" class="wide-dialog">
+      <div class="folder-dialog-content">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Picture Folder</p>
+            <h2 id="folder-dialog-title">Folder</h2>
+            <p class="dialog-help" id="folder-dialog-description"></p>
+          </div>
+          <button class="button small primary admin-control" type="button" id="folder-add-picture">Add Picture</button>
+        </div>
+        <div class="folder-dialog-grid" id="folder-dialog-pictures"></div>
+        <div class="dialog-actions">
+          <button class="button secondary" type="button" id="close-folder">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="edit-dialog">
+      <form method="dialog" id="edit-form">
+        <h2 id="dialog-title">Edit</h2>
+        <label>
+          <span id="primary-label">Name</span>
+          <input id="primary-input" name="primary" type="text" required />
+        </label>
+        <label id="secondary-field">
+          <span id="secondary-label">Patrol Leader</span>
+          <input id="secondary-input" name="secondary" type="text" />
+        </label>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel" type="button" id="cancel-edit">Cancel</button>
+          <button class="button primary" value="default" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer>
+      <p>MAPS Troop 99 Muslim Scouts • Redmond, Washington</p>
+      <p class="footer-note">Admin edits sync to the public view.</p>
+    </footer>
+
+    <script src="script.js?v=13"></script>
+  </body>
+</html>
